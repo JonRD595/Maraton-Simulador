@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel - Maraton de la Cava 10K</title>
+  <link rel="stylesheet" href="control.css" />
+</head>
+<body>
+  <!-- ENCABEZADO: Titulo y subtitulos -->
+  <header class="hero hero--center">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Maraton de la Cava 10K</p>
+      <h1>Panel de Control</h1>
+      <p class="hero__subtitle">Gestion de inscripciones, control de asistencia y simulacion del evento en tiempo real.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- SECCION 1: Formulario de Registro -->
+    <section id="registro" class="card">
+      <div class="card__header">
+        <h2>Registro previo al evento</h2>
+        <p>Guarda cedula, nombre, municipio y edad. El check de asistencia se hace el dia del evento.</p>
+      </div>
+      <form id="registro-form" class="form">
+        <label>
+          Cedula
+          <input type="text" id="cedula" required placeholder="12345678" pattern="\d+" title="Solo ingresar digitos enteros" />
+        </label>
+        <label>
+          Nombre
+          <input type="text" id="nombre" required placeholder="Nombre" maxlength="16" pattern="[a-zA-ZñÑaeiouAEIOU\s]+" title="Solo letras, max. 16 caracteres" />
+        </label>
+        <label>
+          Municipio
+          <input type="text" id="municipio" required placeholder="Municipio" pattern="[a-zA-ZñÑaeiouAEIOU\s]+" title="Solo letras" />
+        </label>
+        <label>
+          Edad
+          <input type="number" id="edad" required min="5" max="100" step="1" />
+        </label>
+        <button type="submit" class="btn btn--primary">Agregar participante</button>
+      </form>
+    </section>
+
+    <!-- SECCION 2: Lista de Asistencia (Aqui se generan las tarjetas dinamicamente) -->
+    <section id="control" class="card">
+      <div class="card__header">
+        <h2>Control de asistencia</h2>
+        <p>Marca quien llego al evento antes de iniciar la carrera.</p>
+      </div>
+      <ul id="lista-asistencia" class="chips"></ul>
+    </section>
+
+    <!-- SECCION 3: Simulacion (Tabla y Controles) -->
+    <section id="simulacion" class="card card--wide">
+      <div class="card__header">
+        <h2>Caminata 10K</h2>
+        <p>Todos los participantes salen al mismo tiempo. Actualizacion cada segundo.</p>
+      </div>
+      <div class="controls">
+        <label>
+          Hora de inicio (HH:MM:SS)
+          <input type="text" id="hora-inicio" placeholder="08:00:00" />
+        </label>
+        <label>
+          Velocidad
+          <select id="velocidad">
+            <option value="1">Real (100%)</option>
+            <option value="1.66667">Simulada (60% del tiempo)</option>
+          </select>
+        </label>
+        <div class="controls__buttons">
+          <button id="btn-iniciar" class="btn btn--primary">Iniciar</button>
+          <button id="btn-detener" class="btn btn--ghost" disabled>Detener</button>
+          <button id="btn-reanudar" class="btn" disabled>Reanudar</button>
+          <button id="btn-reiniciar" class="btn btn--danger">Reiniciar</button>
+        </div>
+        <p class="hint">Si la distancia aleatoria de un segundo es menor a 1 m, el participante queda descalificado.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Cedula</th>
+              <th>Mcpio</th>
+              <th>Edad</th>
+              <th>H. Inicio</th>
+              <th>H. Fin</th>
+              <th>Tiempo / Estado</th>
+              <th>Recorrido</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-participantes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PAGINA -->
+  <footer class="footer">
+    <img class="footer__flag" src="Fotos/Flag_of_Venezuela.svg" alt="Bandera de Venezuela" />
+    <div class="footer__text">
+      <p>Republica Bolivariana de Venezuela</p>
+      <p>Gobernacion del Estado Carabobo</p>
+    </div>
+    <img class="footer__img" src="Fotos/Foto4.png" alt="Gobernacion" />
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
